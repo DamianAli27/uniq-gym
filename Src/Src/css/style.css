@@ -1,0 +1,161 @@
+/* =====================================================
+   UNIQ GYM - Estilos de index.html
+   ===================================================== */
+
+:root { --morado: #8e44ff; --gris: #aaa; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Encabezado ---------- */
+.barra-superior {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 110px;
+  padding: 20px;
+}
+
+.logo { width: 130px; height: 110px; display: grid; place-items: center; }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.boton-buscar {
+  position: absolute;
+  left: 25px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.boton-buscar:hover { transform: scale(1.15); }
+.boton-buscar img { width: 26px; height: 26px; display: block; }
+
+/* ---------- Menú (lista no ordenada) ---------- */
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 0;
+  padding: 20px 12px 28px;
+  list-style: none;
+}
+
+nav a {
+  font-size: 18px;
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+nav a:hover, nav a:focus-visible { border-bottom-color: var(--morado); color: var(--morado); }
+
+.busqueda { padding: 0 24px 24px; text-align: center; }
+.busqueda input { width: min(100%, 450px); padding: 12px; font: inherit; }
+
+/* ---------- Portada ---------- */
+.portada { display: grid; place-items: center; }
+.portada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+  animation: aparecer 1.2s ease both;
+}
+
+/* ---------- Catálogo ---------- */
+.catalogo { max-width: 1200px; margin: auto; padding: 35px 20px 60px; }
+
+h1 {
+  text-align: center;
+  font-size: clamp(30px, 6vw, 54px);
+  margin: 25px 0 45px;
+  font-weight: 900;
+}
+.resalte { color: var(--morado); }
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+}
+
+.categoria { text-align: center; animation: aparecer 0.9s ease both; }
+.categoria > a { display: block; }
+
+.foto-categoria { width: 100%; height: 500px; overflow: hidden; }
+.foto-categoria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+.categoria a:hover .foto-categoria img { transform: scale(1.05); }
+
+.categoria h2 { font-size: 22px; text-transform: uppercase; }
+
+/* ---------- Cómo comprar (lista ordenada) ---------- */
+.como-comprar { max-width: 800px; margin: auto; padding: 10px 24px 50px; }
+.como-comprar h2 { text-align: center; }
+.como-comprar ol { padding-left: 1.4em; line-height: 1.9; }
+.como-comprar li::marker { color: var(--morado); font-weight: 700; }
+
+/* ---------- Contacto ---------- */
+.contacto {
+  border-top: 1px solid #333;
+  padding: 50px 20px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.86)), url("../modelo_unisex.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.contacto h2 { text-align: center; margin: 0 0 30px; }
+
+.contacto-contenido {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 480px);
+  grid-template-rows: auto;
+  justify-content: center;
+  text-align: center;
+}
+
+.datos-contacto { list-style: none; margin: 0; padding: 0; line-height: 2; }
+.datos-contacto a { text-decoration: underline; transition: color 0.3s ease; }
+.datos-contacto a:hover { color: var(--morado); }
+
+/* ---------- Pie de página ---------- */
+footer { text-align: center; padding: 20px; color: var(--gris); font-size: 14px; }
+
+/* ---------- Animación ---------- */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 480px) {
+  nav ul { gap: 24px; }
+  .categorias { gap: 12px; }
+  .categoria h2 { font-size: 16px; }
+  .foto-categoria { height: 280px; }
+}
